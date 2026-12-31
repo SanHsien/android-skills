@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # fleet-waiver: freshness -- 本倉庫無根目錄套件宣告檔（技能參考與工具腳本，維護工具僅用 Python 標準函式庫）
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Asia/Taipei"
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "github-actions"]
+    groups:
+      github-actions:
+        patterns: ["*"]

@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   update-skills:
+    if: github.repository == 'android/skills'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main

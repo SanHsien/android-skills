@@ -1,93 +1,19 @@
-## Android skills
+# Android Skills（Windows 維護 Fork）
 
-**Android skills** are a dedicated repository of **AI-optimized, modular instructions** and
-resources, to help agents better understand and execute specific patterns that follow the best
-practices and guidance on Android development
-from [developer.android.com](https://developer.android.com).
+[English Upstream README](README.en.md) · 繁體中文
 
-Android skills follow the [open-standard agent skills](https://agentskills.io/home) - markdown
-files (SKILL.md) that provide a technical specification of a task, and **ground LLMs** with
-information on specialized domains and workflows.
+本倉庫 fork 自 Google Android 團隊開源的 [`android/skills`](https://github.com/android/skills)（Apache-2.0，起點 `c3391a1`，共 46 個官方技能），供 Android 開發防幻覺參考與本艦隊維護使用。
 
-Our Android skill development focuses on **use cases and workflows where evaluations show LLMs
-underperform**.
-We aren't prioritizing well-established areas where LLMs are already proficient, such
-as basic Jetpack Compose best practices.
+## 本 Fork 維護範圍
 
-To learn more, read the official documentation:
+- 為上游 `.github/workflows/create-release.yml` 與 `update-skills.yml` 補上 `if: github.repository == 'android/skills'` 防護，避免在 fork 上誤觸發或消耗額度。
+- 新增 `tests_fork/test_fork_tools.py`：自動驗證全部 46 個 `SKILL.md` 的 frontmatter 完整性、相對連結無斷鏈、JSON manifest 與磁碟目錄完全一致、以及所有 `.py` 腳本語法編譯通過。
+- 補齊 Windows CI、CodeQL、Dependabot 與三水位上游追蹤；**尚未安裝至任何全域 Agent 目錄**。
 
-- [Android skills](https://developer.android.com/tools/agents/android-skills)
-- [Android CLI](https://developer.android.com/tools/agents/android-cli)
-- [Android Studio](https://developer.android.com/studio/gemini/skills)
+## 相關文件
 
-### Install Android skills
+- [`FORK.md`](FORK.md) ｜ [`docs/DIVERGENCE.md`](docs/DIVERGENCE.md) ｜ [`docs/DECISIONS.md`](docs/DECISIONS.md) ｜ [`ROADMAP.md`](ROADMAP.md) ｜ [`REVIEW.md`](REVIEW.md)
 
-Use Android CLI to install a specific skill into the current directory:
+## 授權
 
-```
-android skills add r8-analyzer --project=.
-```
-
-Use Android CLI to install all Android skills to directories for all detected agents:
-
-```
-android skills add --all
-```
-
-If you don't have any existing agent directories and don't specify particular agents, the skills
-will be installed for Gemini and Antigravity at `~/.gemini/antigravity/skills`.
-
-**Options:**
-
-- `--all` - Add all Android skills. If omitted, only the `android-cli` skill will be installed.
-- `--agent` - A comma-separated list of agents to install the skill for. If omitted, the skill will be installed for all detected agents.
-- `--project` - Path to a project root in which to install the skills.
-
-
-To update all skills or specific ones, run:
-
-```
-android skills update --all
-android skills update wear-compose-m3
-```
-
-### Install as an agent plugin
-
-**Claude Code**:
-
-```
-/plugin marketplace add android/skills
-/plugin install android-skills@android-skills
-```
-
-**Codex:**
-
-```
-codex plugin marketplace add android/skills
-codex plugin add android-skills@android-skills
-```
-
-### Activate skills
-
-Your agent automatically activates skills that are relevant to your task. To use a skill, prompt your agent to complete a task that is related to the skill, for example "Make my app UI edge-to-edge." The agent should automatically find and use the skill if it has been installed.
-
-## Disclaimer
-
-AI can make mistakes, so always double-check the results.
-
-## Contributing
-
-Submit a GitHub issue to provide feedback, report issues, or make new skill requests and changes.
-
-Public contributions are not accepted at this time.
-
-## License
-
-Android Skills is licensed under the [Apache License 2.0](LICENSE.txt). See the `LICENSE.txt` file
-for
-details.
-
-## Review our community guidelines
-
-This project follows
-[Google's Open Source Community Guidelines](https://opensource.google/conduct/).
+沿用上游 [Apache License 2.0](LICENSE.txt)。
