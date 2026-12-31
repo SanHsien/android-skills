@@ -201,7 +201,16 @@ keep rules:
 1. The default ProGuard file `proguard-android-optimize.txt` already includes the necessary keep rules. They cover all `Parcelable` `CREATOR` fields and `enum` methods (`values` and `valueOf`).
 2. **Delete all manual Parcelable and enum rules**: Delete these manual keep rules without proposing any replacement rules.
 3. *(Optional for Parcelable)* : Use the `kotlin-parcelize` plugin and `@Parcelize` annotation to avoid manual `writeToParcel` boilerplate.
-4. **Ideal rule** : **None.** Delete all manual `Parcelable` and `enum` keeps.
+4. **Ideal rule** : **None.** Delete all manual `Parcelable` and `enum` keeps, unless the check below finds typed reads.
+
+**Check before deleting `Parcelable` rules**: search for reads that pass a class,
+such as `getParcelable(key, X::class.java)`, `getParcelableExtra`,
+`getParcelableArrayList` and `getParcelableArrayListExtra`. On Android 13 (API 33)
+these look up the enclosing class of the `CREATOR` object, which is lost once R8
+renames it, so a minified build can crash with a `NullPointerException`. Android 14
+no longer does this. Use `BundleCompat` / `IntentCompat`, or call the typed overload
+only when `Build.VERSION.SDK_INT >= 34`. If the reads cannot be changed, keep
+`-keepnames class * implements android.os.Parcelable$Creator`.
 
 ## Case: Room database
 

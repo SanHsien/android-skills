@@ -155,14 +155,14 @@ fun BadCounter() {
         count++ // State write in Composition (Backwards write!)
     }
 }
-// Acceptable - but error-prone as someone may add a read before the write : Direct write in Composable body before read
+// ✅ GOOD: Write the state in an event callback, not in composition
 @Composable
-fun OkCounter() {
+fun GoodCounter() {
     var count by remember { mutableIntStateOf(0) }
-    Button(onClick = {}) {
-        count++ // State  write in Composition
-    }
     Text("Count: $count") // State read in Composition
+    Button(onClick = { count++ }) { // State write in an event
+        Text("Increment")
+    }
 }
 ```
 

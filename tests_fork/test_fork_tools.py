@@ -70,6 +70,17 @@ class AndroidSkillsForkTests(unittest.TestCase):
             with self.subTest(file=str(py_file.relative_to(ROOT))):
                 py_compile.compile(str(py_file), doraise=True)
 
+    def test_known_upstream_defects_stay_fixed(self) -> None:
+        """A sync that brings an upstream defect back must fail here (docs/DIVERGENCE.md)."""
+        cli = (ROOT / "devtools/android-cli/SKILL.md").read_text(encoding="utf-8")
+        for broken in ("\\| bash", "\\&\\&", "%TEMP%\\\\", "install it. To install"):
+            self.assertNotIn(broken, cli)
+        self.assertEqual(cli.count("install.sh | bash`"), 4)
+        compose = ROOT / "jetpack-compose/jetpack-compose-performance/references/android/develop/ui/compose"
+        self.assertNotIn("OkCounter", (compose / "performance/backwards-write.md").read_text(encoding="utf-8"))
+        rules = (ROOT / "performance/r8-analyzer/references/inspect-rules.md").read_text(encoding="utf-8")
+        self.assertIn("API 33", rules.split("## Case: Parcelable and enums", 1)[1].split("\n## ", 1)[0])
+
     def test_upstream_workflows_have_repo_guard(self) -> None:
         for wf in ("create-release.yml", "update-skills.yml"):
             with self.subTest(workflow=wf):
