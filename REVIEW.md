@@ -33,6 +33,7 @@
 | AS-01 | High | `.github/workflows/create-release.yml`、`.github/workflows/update-skills.yml` | 上游排程與發布 workflow 未限定執行 repo，在 fork 上可能誤觸發 | 已於兩檔 job 層級加上 `if: github.repository == 'android/skills'` 守衛，並納入契約測試（`d24168d`，2026-12-31） |
 | AS-02 | Low | `tests_fork/test_fork_tools.py` | 呼叫 `check_divergence.main()` 時誤吃 `unittest` `sys.argv`；未使用 `noqa`；2 處 `re.S`（`FURB167`） | 已改用 `mock.patch.object(sys, "argv", ["check_divergence.py"])`、移除無效 `noqa` 並將 `re.S` 改為 `re.DOTALL`（`d24168d`，2026-12-31） |
 | AS-03 | Info | 維護腳手架與分歧管理 | 原 `README.md` 改名為 `README.en.md`，補齊中文 `README.md`、`FORK.md`、`docs/{UPSTREAM,DIVERGENCE,DECISIONS,DEVELOPMENT}.md`、`upstream_baseline.json`、canonical `check_upstream_updates.py`、`check_divergence.py`（含 `RENAME_ALIASES`）、`check_links.py`、`dev_check.ps1`、`ci.yml`、`codeql.yml`、`upstream-check.yml` | 已於 `d24168d` 完成（2026-12-31） |
+| AS-04 | Medium | `.github/workflows/codeql.yml` | 初始 pin 的 `github/codeql-action` commit SHA 被截斷為 39 字元，導致遠端 CodeQL（run `52953756123`）失敗 | 已透過 `gh api` 取得完整 40 字元 SHA 並修正，未更動上游 `create-release.yml`/`update-skills.yml` SHA（`54cca69`，2026-12-31） |
 
 ## 4. 本地驗證結果（`d24168d`）
 
@@ -43,9 +44,13 @@
 - `python -m ruff check tools/check_links.py tools/check_divergence.py tests_fork`：`All checks passed!`（exit `0`）。
 - `PYTHONIOENCODING=cp1252` 連結檢查：exit `0`。
 
-## 5. 遠端 CI 與安全告警
+## 5. 遠端 CI 與安全告警（`54cca69`）
 
-將於 push 與遠端檢查完成後補充實測狀態。
+- `CI`（run `52954098714`）：`completed / success`（21s；`Skill contracts (windows-latest, py3.12)` 通過）。
+- `CodeQL`（run `52954098938`）：`completed / success`（1m14s；`Analyze (python)`、`Analyze (actions)` 通過）。
+- `Upstream check`（run `52953756196`）：`completed / success`（16s）。
+- `code-scanning` open alerts：`0`；`dependabot` open alerts：`0`。
+- 分支保護（`main`，`enforce_admins: false`）：已啟用 3 項必過 check contexts（`Skill contracts (windows-latest, py3.12)`、`Analyze (python)`、`Analyze (actions)`）。
 
 ## 6. 殘留風險與限制
 
